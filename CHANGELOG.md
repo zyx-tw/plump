@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0](https://github.com/zyx-tw/plump/compare/v0.0.1...v0.1.0) (2026-12-20)
+
+
+### Features
+
+* **layout:** the zyx.tw frame standard from ui.zyx.tw ([#16](https://github.com/zyx-tw/plump/issues/16)) ([f91b27a](https://github.com/zyx-tw/plump/commit/f91b27ada01b1080420125378b99455d2444f834))
+
+
+### Bug fixes
+
+* **deps:** upgrade next to 16.5.3 ([#14](https://github.com/zyx-tw/plump/issues/14)) ([dbcb9df](https://github.com/zyx-tw/plump/commit/dbcb9dfd49a0c206be872254ba91c5b607277e53))
+
 ## [0.0.1](https://github.com/zyx-tw/plump/compare/v0.0.1...v0.0.1) (2026-12-10)
 
 
