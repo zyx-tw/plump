@@ -26,15 +26,15 @@ Turns an SVG into a 3D object and renders it from one `scene.json`. The Plump ed
 
 ## scene.json v1
 
-| Field | What it holds |
-| --- | --- |
-| `version` | Always `"v1"`. A breaking change becomes `"v2"`. |
-| `shape` | The SVG markup, plus `depth`, `bevel`, `bevelSegments` and `curveSegments`, in scene units where the shape's longer side is 2. Legacy text scenes may also keep optional `text` metadata. Their outlines are already in `svg`, so they still render and can be adjusted in Plump, which now accepts SVG input only. Renderers never read `text`. |
-| `material` | A material preset `id` and its `params`. |
-| `environment` | An environment preset `id`, its `intensity`, `rotation` in degrees, and whether it shows as the `background`. |
-| `staging` | A staging preset `id`, which sets the camera angle, the key light and, for Floor, a soft shadow on an invisible floor; and the `background` color. |
-| `motion` | `hover`: whether the shape leans toward the mouse and grows under it. |
-| `effects` | Postprocessing effects, each an `id` and its `params`. They run in registry order, one of each, whatever order the file lists them in. |
+| Field         | What it holds                                                                                                                                                                                                                                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `version`     | Always `"v1"`. A breaking change becomes `"v2"`.                                                                                                                                                                                                                                                                                                 |
+| `shape`       | The SVG markup, plus `depth`, `bevel`, `bevelSegments` and `curveSegments`, in scene units where the shape's longer side is 2. Legacy text scenes may also keep optional `text` metadata. Their outlines are already in `svg`, so they still render and can be adjusted in Plump, which now accepts SVG input only. Renderers never read `text`. |
+| `material`    | A material preset `id` and its `params`.                                                                                                                                                                                                                                                                                                         |
+| `environment` | An environment preset `id`, its `intensity`, `rotation` in degrees, and whether it shows as the `background`.                                                                                                                                                                                                                                    |
+| `staging`     | A staging preset `id`, which sets the camera angle, the key light and, for Floor, a soft shadow on an invisible floor; and the `background` color.                                                                                                                                                                                               |
+| `motion`      | `hover`: whether the shape leans toward the mouse and grows under it.                                                                                                                                                                                                                                                                            |
+| `effects`     | Postprocessing effects, each an `id` and its `params`. They run in registry order, one of each, whatever order the file lists them in.                                                                                                                                                                                                           |
 
 Fixed params are still written, always at their defaults. Numbers outside a control's range are clamped. An unknown material, environment or staging id falls back to the first preset and an unknown effect is skipped, so old files keep rendering as presets come and go. A file from before stagings, with no `staging.id` and no `motion`, gets Oblique, the look it had, and hover on; its `lightAzimuth`, `lightElevation` and `lightIntensity` are ignored, since Oblique carries the same light.
 

@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 
 import { cn } from "@/lib/utils"
 import { attributeRootLayoutRequest } from "@/lib/otel/layout"
@@ -7,11 +7,12 @@ import { BottomCorners, LegalLinks, TopCorners } from "@/components/corners"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { fontVariables } from "@/lib/fonts"
 
-import { SITE_DESC, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site"
+import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  // The home is the site's name alone; other pages are `<Page> | <Site>`.
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
   authors: [{ name: "Loki", url: "https://zyx.tw" }],
@@ -22,15 +23,18 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: SITE_NAME,
-    title: SITE_TITLE,
+    title: SITE_NAME,
     description: SITE_DESC,
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: SITE_NAME,
     description: SITE_DESC,
   },
 }
+
+// Safari tints its bars from theme-color: the page's background.
+export const viewport: Viewport = { themeColor: "#fdfdfc" }
 
 export default async function RootLayout({
   children,
