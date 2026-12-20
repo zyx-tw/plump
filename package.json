@@ -1,6 +1,6 @@
 {
   "name": "plump",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "type": "module",
   "private": true,
   "description": "Plump: turn SVG into 3D, saved as one editable scene",
